@@ -1,0 +1,38 @@
+# Archivos de Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs y Editores
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+*.vscode-profile
+
+# Node (si se usa en futuro)
+node_modules/
+package-lock.json
+npm-debug.log
+
+# Dependencias
+dist/
+build/
+
+# Archivos locales
+.env
+.env.local
+local.conf
+
+# Backups
+*.bak
+*.backup
+*_old.*
+
+# OS específicos
+.AppleDouble
+.LSOverride
+ehthumbs.db

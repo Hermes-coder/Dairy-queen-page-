@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de Administración - Dairy Queen" />
+  <title>Admin - Dairy Queen®</title>
+  
+  <!-- Fuentes Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="admin-styles.css" />
+</head>
+<body>
+  <!-- Navegación Admin -->
+  <nav class="admin-nav">
+    <div class="admin-nav-brand">
+      <h1>🔧 Panel Admin</h1>
+    </div>
+    <div class="admin-nav-actions">
+      <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <!-- Contenedor Principal -->
+  <div class="admin-container">
+    <!-- Sidebar de Navegación -->
+    <aside class="admin-sidebar">
+      <ul class="admin-menu">
+        <li><a href="#productos" class="menu-item active" data-section="productos">📦 Productos</a></li>
+        <li><a href="#promociones" class="menu-item" data-section="promociones">🎉 Promociones</a></li>
+        <li><a href="#precios" class="menu-item" data-section="precios">💰 Precios</a></li>
+        <li><a href="#disponibilidad" class="menu-item" data-section="disponibilidad">✓ Disponibilidad</a></li>
+        <li><a href="#estadisticas" class="menu-item" data-section="estadisticas">📊 Estadísticas</a></li>
+      </ul>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="admin-content">
+      <!-- Sección: Productos -->
+      <section id="productos" class="admin-section active">
+        <div class="section-header">
+          <h2>Gestión de Productos</h2>
+          <button class="btn-primary" id="addProductBtn">+ Agregar Producto</button>
+        </div>
+        
+        <div class="search-bar">
+          <input type="text" id="searchProduct" placeholder="Buscar productos...">
+          <select id="categoryFilter">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+
+        <div id="productsList" class="products-grid">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Sección: Promociones -->
+      <section id="promociones" class="admin-section">
+        <div class="section-header">
+          <h2>Gestión de Promociones</h2>
+          <button class="btn-primary" id="addPromoBtn">+ Agregar Promoción</button>
+        </div>
+
+        <div id="promocionList" class="promos-grid">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Sección: Precios -->
+      <section id="precios" class="admin-section">
+        <div class="section-header">
+          <h2>Modificar Precios</h2>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="searchPrice" placeholder="Buscar productos...">
+        </div>
+
+        <div id="pricesList" class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio Actual</th>
+                <th>Nuevo Precio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="pricesTableBody">
+              <!-- Se llena dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Sección: Disponibilidad -->
+      <section id="disponibilidad" class="admin-section">
+        <div class="section-header">
+          <h2>Cambiar Disponibilidad</h2>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="searchAvail" placeholder="Buscar productos...">
+        </div>
+
+        <div id="availList" class="availability-grid">
+          <!-- Se llena dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Sección: Estadísticas -->
+      <section id="estadisticas" class="admin-section">
+        <div class="section-header">
+          <h2>Estadísticas</h2>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Productos</h3>
+            <p class="stat-value" id="totalProducts">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Productos Disponibles</h3>
+            <p class="stat-value" id="availableProducts">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Promociones</h3>
+            <p class="stat-value" id="totalPromos">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Promociones Activas</h3>
+            <p class="stat-value" id="activePromos">0</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Agregar/Editar Producto -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Agregar Producto</h3>
+        <button class="close-btn" onclick="closeModal('productModal')">&times;</button>
+      </div>
+      
+      <form id="productForm" class="admin-form">
+        <div class="form-group">
+          <label>Nombre:</label>
+          <input type="text" name="nombre" required>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción:</label>
+          <textarea name="descripcion" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio:</label>
+            <input type="number" name="precio" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label>Categoría:</label>
+            <select name="categoria_id" id="categorySelect" required>
+              <option value="">Seleccionar...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imagen (URL o archivo):</label>
+            <div class="image-input-group">
+              <div class="image-tabs">
+                <button type="button" class="tab-btn active" onclick="switchImageTab('url')">URL</button>
+                <button type="button" class="tab-btn" onclick="switchImageTab('file')">Subir Archivo</button>
+              </div>
+              <div id="image-url-tab" class="image-tab active">
+                <input type="url" name="imagen_url" placeholder="https://ejemplo.com/imagen.jpg">
+              </div>
+              <div id="image-file-tab" class="image-tab">
+                <input type="file" name="imagen_file" accept="image/*" id="imageFileInput">
+                <small>Máximo 5MB. Formatos: JPEG, PNG, GIF, WebP</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Calorías:</label>
+            <input type="number" name="calorias">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Disponible:</label>
+          <input type="checkbox" name="disponible" checked>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-success">Guardar</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('productModal')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar/Editar Promoción -->
+  <div id="promoModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="promoModalTitle">Agregar Promoción</h3>
+        <button class="close-btn" onclick="closeModal('promoModal')">&times;</button>
+      </div>
+      
+      <form id="promoForm" class="admin-form">
+        <div class="form-group">
+          <label>Título:</label>
+          <input type="text" name="titulo" required>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción:</label>
+          <textarea name="descripcion" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo:</label>
+            <select name="tipo" required>
+              <option value="porcentaje">Porcentaje (%)</option>
+              <option value="cantidad_fija">Cantidad Fija ($)</option>
+              <option value="envio_gratis">Envío Gratis</option>
+              <option value="2x1">2x1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Valor:</label>
+            <input type="number" name="valor" step="0.01" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código Promocional:</label>
+            <input type="text" name="codigo_promocional" placeholder="SUMMER2024">
+          </div>
+
+          <div class="form-group">
+            <label>Compra Mínima:</label>
+            <input type="number" name="min_compra" step="0.01" value="0">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha Inicio:</label>
+            <input type="date" name="fecha_inicio" required>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha Fin:</label>
+            <input type="date" name="fecha_fin" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-success">Guardar</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('promoModal')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="admin-script.js"></script>
+</body>
+</html>

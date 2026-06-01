@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dairy Queen® - Blizzards cremosos, hamburguesas jugosas y helados artesanales que te llevan a otro nivel. Sabor que te hace feliz desde 1940." />
+  <meta name="keywords" content="Dairy Queen, helado, blizzard, comida rápida, postre" />
+  <meta name="author" content="Dairy Queen Inc." />
+  <meta name="theme-color" content="#C8102E" />
+  
+  <title>Dairy Queen® — Sabor que te hace feliz</title>
+  
+  <!-- Fuentes Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- NAVEGACIÓN PRINCIPAL                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<nav role="navigation" aria-label="Navegación principal">
+  <a class="nav-logo" href="#hero" aria-label="Ir al inicio">
+    <div class="dq-badge" aria-hidden="true">DQ</div>
+    <span>Dairy Queen®</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu" aria-label="Ir a la sección de menú">Menú</a></li>
+    <li><a href="#blizzard-feature" aria-label="Ir a la sección de Blizzard">Blizzard</a></li>
+    <li><a href="#promos" aria-label="Ir a promociones">Promos</a></li>
+    <li><a href="#about" aria-label="Ir a nosotros">Nosotros</a></li>
+    <li><a href="#app-download" class="nav-cta" aria-label="Descargar la aplicación">Descarga la App</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="cartBtn" class="nav-btn nav-cart" aria-label="Ver carrito">🛒 <span id="cartCount" class="cart-badge">0</span></button>
+    <button id="loginBtn" class="nav-btn nav-login" aria-label="Iniciar sesión">👤 Cuenta</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN HERO (Principal)                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="hero" role="region" aria-label="Sección principal con ofertas destacadas">
+  <div class="hero-text">
+    <div class="hero-tag">✦ Desde 1940 haciendo feliz al mundo</div>
+    <h1 class="hero-title">
+      El sabor que<br><span class="accent">siempre</span><br>esperabas
+    </h1>
+    <p class="hero-sub">
+      Blizzards cremosos, hamburguesas jugosas y helados artesanales que te llevan a otro nivel. Bienvenido a Dairy Queen.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">🍦 Ver Menú</a>
+      <a href="#promos" class="btn-outline">🎉 Ver Promos</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <span class="blizzard-emoji">🍦</span>
+
+      <div class="float-badge fb1">
+        <div class="fb-dot"></div>
+        +100 sabores
+      </div>
+      <div class="float-badge fb2">
+        <div class="fb-dot"></div>
+        ¡Abierto todos los días!
+      </div>
+      <div class="float-badge fb3">
+        <div class="fb-dot"></div>
+        Envío a domicilio 🛵
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ESTADÍSTICAS                                               -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="stats-strip" role="region" aria-label="Estadísticas de Dairy Queen">
+  <div class="stat-item reveal">
+    <div class="stat-num">7,000+</div>
+    <div class="stat-label">Restaurantes en el mundo</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">83</div>
+    <div class="stat-label">Países presentes</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">100+</div>
+    <div class="stat-label">Sabores de Blizzard</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">1940</div>
+    <div class="stat-label">Año de fundación</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODAL: CUENTA / ÓRDENES                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="accountModal" class="modal" style="display: none;">
+  <div class="modal-content modal-account">
+    <button class="modal-close" id="closeAccountBtn" aria-label="Cerrar cuenta">✕</button>
+    <div class="account-container">
+      <h2>Mi Cuenta</h2>
+      <div class="account-info">
+        <div><strong id="accountName">Usuario</strong></div>
+        <div id="accountEmail" class="text-muted">email@ejemplo.com</div>
+      </div>
+
+      <div class="account-actions">
+        <button id="viewOrdersBtn" class="btn-outline">Ver Órdenes</button>
+        <button id="logoutBtn" class="btn-primary">Cerrar Sesión</button>
+      </div>
+
+      <div id="accountOrders" class="account-orders" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN MENÚ                                               -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="menu" role="region" aria-label="Menú de productos">
+  <div class="menu-header reveal">
+    <div class="section-tag">Nuestro Menú</div>
+    <h2 class="section-title">Hecho con amor,<br>saboreado con pasión</h2>
+    <p class="section-sub">Desde nuestros icónicos Blizzards hasta nuestras hamburguesas y papas doradas, aquí hay algo para todos.</p>
+  </div>
+
+  <div class="menu-tabs reveal" role="tablist" aria-label="Filtro de categorías de menú">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="menu-content" data-category="">Todos</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="menu-content" data-category="1">Blizzards</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="menu-content" data-category="2">Hamburguesas</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="menu-content" data-category="3">Helados</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="menu-content" data-category="4">Bebidas</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="menu-content" data-category="5">Postres</button>
+  </div>
+
+  <div class="menu-grid" id="productosContainer" role="grid" aria-label="Productos del menú">
+    <p class="empty-state-message">Los productos publicados desde el panel de administración aparecerán aquí.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN BLIZZARD (Producto Destacado)                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="blizzard-feature" role="region" aria-label="Característica de Blizzard">
+  <div class="blizz-text reveal">
+    <div class="section-tag">El Ícono de DQ</div>
+    <h2 class="section-title">El Blizzard® que<br>lo cambió todo</h2>
+    <p class="section-sub">Desde 1985 el Blizzard® Treat ha sido el corazón de Dairy Queen. ¿La prueba? Se sirve al revés — o es gratis.</p>
+    <ul class="blizz-list">
+      <li>Más de 100 combinaciones de sabores disponibles</li>
+      <li>Ingredientes mezclados fresh en el momento</li>
+      <li>Tamaños Mini, Small, Medium y Large</li>
+      <li>Versión sin gluten disponible en tiendas seleccionadas</li>
+    </ul>
+    <a href="#menu" class="btn-gold">🍦 Elegir mi Blizzard</a>
+  </div>
+
+  <div class="blizz-visual reveal">
+    <div class="blizz-circle">🍦</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN NOSOTROS                                           -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="about" role="region" aria-label="Información sobre Dairy Queen">
+  <div class="about-text reveal">
+    <div class="section-tag">Sobre Nosotros</div>
+    <h2 class="section-title">Más que helados,<br>momentos felices</h2>
+    <p class="section-sub">En Dairy Queen creemos que la vida es mejor con un poco de dulzura. Desde 1940 llevamos alegría a familias alrededor del mundo con productos únicos, calidad sin compromisos y un servicio que siempre te sorprende.</p>
+    <br />
+    <a href="#promos" class="btn-primary">🎉 Ver promociones actuales</a>
+  </div>
+
+  <div class="about-cards reveal">
+    <div class="about-card">
+      <span class="icon">🌱</span>
+      <h4>Ingredientes Frescos</h4>
+      <p>Seleccionamos los mejores ingredientes para garantizar el sabor que mereces.</p>
+    </div>
+    <div class="about-card">
+      <span class="icon">💚</span>
+      <h4>Compromiso Ambiental</h4>
+      <p>Nuestros empaques son 100% reciclables y reducimos emisiones año tras año.</p>
+    </div>
+    <div class="about-card">
+      <span class="icon">🏠</span>
+      <h4>Entrega a Domicilio</h4>
+      <p>Recibe tu orden favorita en casa a través de nuestros socios de delivery.</p>
+    </div>
+    <div class="about-card">
+      <span class="icon">⭐</span>
+      <h4>Programa de Lealtad</h4>
+      <p>Acumula puntos en cada visita y canjéalos por productos gratis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN TIENDAS                                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="tiendas" role="region" aria-label="Ubicación de tiendas">
+  <div class="tiendas-header reveal">
+    <div class="section-tag">Encuéntranos</div>
+    <h2 class="section-title">Visita nuestra tienda<br>más cercana</h2>
+    <p class="section-sub">Ubicadas estratégicamente para llevarte el sabor de DQ a donde estés.</p>
+  </div>
+
+  <div class="tiendas-grid" id="tiendasContainer" role="grid" aria-label="Ubicaciones de tiendas">
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN PROMOCIONES                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="promos" role="region" aria-label="Promociones especiales">
+  <div class="promos-header reveal">
+    <div class="section-tag">Promociones</div>
+    <h2 class="section-title">Ofertas que no<br>puedes perderte 🔥</h2>
+  </div>
+
+  <div class="promos-grid reveal" id="promocionesContainer">
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN TESTIMONIOS                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="testimonials" role="region" aria-label="Testimonios de clientes">
+  <div class="testi-header reveal">
+    <div class="section-tag">Lo que dicen nuestros fans</div>
+    <h2 class="section-title">Miles de sonrisas<br>cada día 😊</h2>
+    <p class="section-sub">No nos creas solo a nosotros — escucha lo que nuestra familia DQ tiene que decir.</p>
+  </div>
+
+  <div class="testi-grid">
+    <p class="empty-state-message">Los testimonios y contenidos especiales se publicarán desde administración.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SECCIÓN DESCARGAR APLICACIÓN                               -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="app-download" role="region" aria-label="Descargar aplicación móvil">
+  <div class="app-text reveal">
+    <div class="section-tag">App Oficial</div>
+    <h2 class="section-title">Todo DQ en la<br>palma de tu mano</h2>
+    <p class="section-sub">Ordena en minutos, acumula puntos en cada visita, recibe ofertas exclusivas y personaliza tu Blizzard favorito sin salir de casa.</p>
+    <div class="app-btns">
+      <a href="#" class="app-btn">
+        <span class="app-icon">🍎</span>
+        <div class="app-btn-text">
+          <span class="app-btn-small">Descargar en el</span>
+          <span class="app-btn-big">App Store</span>
+        </div>
+      </a>
+      <a href="#" class="app-btn">
+        <span class="app-icon">▶️</span>
+        <div class="app-btn-text">
+          <span class="app-btn-small">Disponible en</span>
+          <span class="app-btn-big">Google Play</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="app-visual reveal">
+    <div class="phone-mock">
+      <span>🍦</span>
+      <span class="phone-mock-text">DQ App</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PIE DE PÁGINA (FOOTER)                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer role="contentinfo" aria-label="Información del sitio">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="dq-badge-footer">DQ</div>
+      <strong style="color:#fff;font-family:'Fredoka One',cursive;font-size:1.2rem;">Dairy Queen®</strong>
+      <p>Haciendo momentos dulces desde 1940. El sabor que siempre te hace feliz, donde quiera que estés.</p>
+      <div class="socials">
+        <a href="#" class="social-btn">📘</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Menú</h5>
+      <ul>
+        <li><a href="#">Blizzards®</a></li>
+        <li><a href="#">Hamburguesas</a></li>
+        <li><a href="#">Helados</a></li>
+        <li><a href="#">Bebidas</a></li>
+        <li><a href="#">Combos</a></li>
+        <li><a href="#">Pasteles</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Sobre DQ</a></li>
+        <li><a href="#">Franquicias</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Sustentabilidad</a></li>
+        <li><a href="#">Prensa</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Ayuda</h5>
+      <ul>
+        <li><a href="#">Localizador de tiendas</a></li>
+        <li><a href="#">Atención al cliente</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Alergenos e información</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 International Dairy Queen, Inc. Todos los derechos reservados.</span>
+    <span>
+      <a href="#">Términos</a> ·
+      <a href="#">Privacidad</a> ·
+      <a href="#">Cookies</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODAL: LOGIN / REGISTRO                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="loginModal" class="modal" style="display: none;">
+  <div class="modal-content modal-login">
+    <button class="modal-close" id="closeLoginBtn" aria-label="Cerrar modal">✕</button>
+    
+    <div class="login-container">
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="login">🔐 Iniciar Sesión</button>
+        <button class="login-tab" data-tab="register">📝 Crear Cuenta</button>
+      </div>
+
+      <!-- TAB: INICIAR SESIÓN -->
+      <div class="login-tab-content active" id="loginTab">
+        <h2>Bienvenido a Dairy Queen</h2>
+        <p class="text-muted">Ingresa con tu cuenta para continuar</p>
+        
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email:</label>
+            <input type="email" id="loginEmail" name="email" required placeholder="tu@email.com" />
+            <small class="form-error" id="loginEmailError"></small>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Contraseña:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="loginPassword" name="password" required placeholder="••••••••" />
+              <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Mostrar/Ocultar contraseña">👁️</button>
+            </div>
+            <small class="form-error" id="loginPasswordError"></small>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Ingresar</button>
+        </form>
+      </div>
+
+      <!-- TAB: CREAR CUENTA -->
+      <div class="login-tab-content" id="registerTab">
+        <h2>Crea tu Cuenta</h2>
+        <p class="text-muted">Únete a la familia Dairy Queen</p>
+        
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="registerName">Nombre Completo:</label>
+            <input type="text" id="registerName" name="nombre" required placeholder="Tu nombre" />
+            <small class="form-error" id="registerNameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email:</label>
+            <input type="email" id="registerEmail" name="email" required placeholder="tu@email.com" />
+            <small class="form-error" id="registerEmailError"></small>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Contraseña:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="registerPassword" name="password" required placeholder="Mínimo 6 caracteres" />
+              <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Mostrar/Ocultar contraseña">👁️</button>
+            </div>
+            <small class="form-error" id="registerPasswordError"></small>
+          </div>
+          <div class="form-group">
+            <label for="registerConfirm">Confirmar Contraseña:</label>
+            <div class="password-input-wrapper">
+              <input type="password" id="registerConfirm" name="confirmPassword" required placeholder="Confirma tu contraseña" />
+              <button type="button" class="toggle-password" data-target="registerConfirm" aria-label="Mostrar/Ocultar contraseña">👁️</button>
+            </div>
+            <small class="form-error" id="registerConfirmError"></small>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Crear Cuenta</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODAL: CARRITO DE COMPRAS                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="cartModal" class="modal" style="display: none;">
+  <div class="modal-content modal-cart">
+    <button class="modal-close" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+    
+    <div class="cart-container">
+      <h2>🛒 Tu Carrito</h2>
+      
+      <div id="cartItems" class="cart-items">
+        <!-- Los items del carrito se cargan aquí dinámicamente -->
+        <p class="cart-empty">Tu carrito está vacío</p>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Impuesto (16%):</span>
+          <span id="taxAmount">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <label for="promoCode">Código Promocional:</label>
+          <div class="promo-input">
+            <input type="text" id="promoCode" placeholder="Ej: VERANO50" />
+            <button id="applyPromo" class="btn-small">Aplicar</button>
+          </div>
+        </div>
+        <div class="summary-row" id="discountRow" style="display: none;">
+          <span>Descuento:</span>
+          <span id="discountAmount" class="text-success">-$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <strong>Total:</strong>
+          <strong id="totalPrice">$0.00</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="tiendaId">Selecciona una Tienda:</label>
+          <select id="tiendaId" name="tiendaId" required>
+            <option value="">-- Elige una tienda --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="entregaTipo">Tipo de Entrega:</label>
+          <select id="entregaTipo" name="tipoEntrega" required>
+            <option value="en_local">Retiro en Local</option>
+            <option value="domicilio">Envío a Domicilio</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="direccionGroup" style="display: none;">
+          <label for="direccion">Dirección de Entrega:</label>
+          <textarea id="direccion" name="direccion" placeholder="Calle, número, apartamento..." rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">💳 Confirmar Compra</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODAL: TICKET DE COMPRA                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="receiptModal" class="modal" style="display: none;">
+  <div class="modal-content modal-receipt">
+    <button class="modal-close" id="closeReceiptBtn" aria-label="Cerrar ticket">✕</button>
+
+    <div class="receipt-header">
+      <div class="receipt-brand">
+        <div class="dq-badge">DQ</div>
+        <div>
+          <h2>Ticket de Compra</h2>
+          <p class="text-muted">Gracias por tu pedido</p>
+        </div>
+      </div>
+      <div class="receipt-folio">
+        <span>Folio:</span>
+        <strong id="receiptFolio">--</strong>
+      </div>
+      <div class="receipt-date" id="receiptDate">--</div>
+    </div>
+
+    <div class="receipt-meta">
+      <div>
+        <span class="label">Tienda</span>
+        <span id="receiptStore">--</span>
+      </div>
+      <div>
+        <span class="label">Entrega</span>
+        <span id="receiptDelivery">--</span>
+      </div>
+      <div id="receiptAddressGroup">
+        <span class="label">Dirección</span>
+        <span id="receiptAddress">--</span>
+      </div>
+    </div>
+
+    <div class="receipt-items" id="receiptItems"></div>
+
+    <div class="receipt-totals">
+      <div class="receipt-row">
+        <span>Subtotal</span>
+        <span id="receiptSubtotal">$0.00</span>
+      </div>
+      <div class="receipt-row">
+        <span>Impuesto (16%)</span>
+        <span id="receiptTax">$0.00</span>
+      </div>
+      <div class="receipt-row" id="receiptShippingRow">
+        <span>Envío</span>
+        <span id="receiptShipping">$0.00</span>
+      </div>
+      <div class="receipt-row total">
+        <strong>Total</strong>
+        <strong id="receiptTotal">$0.00</strong>
+      </div>
+    </div>
+
+    <div class="receipt-footer">
+      <p>Si necesitas ayuda con tu compra, contáctanos en soporte@dairyqueen.com</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+<script src="api-client.js" defer></script>
+
+</body>
+</html>
